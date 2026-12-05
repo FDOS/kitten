@@ -67,6 +67,7 @@ static int getlrem = -1;   /* remaining bytes in buffer     */
 
 
 #if defined(__TURBOC__)
+#ifndef KITTEN_EXTERNAL_IO
 /* DOS handle based file usage */
 
 int dos_open(char *filename, int mode)
@@ -118,6 +119,12 @@ void dos_close(int file)
 	r.x.bx = file;
 	intdos(&r,&r);
 }
+#else
+int open(char *filename, int mode);
+int read(int file, void *ptr, unsigned count);
+int write(int file, void *ptr, unsigned count);
+void close(int file);
+#endif
 #else
 #include <unistd.h>
 #endif

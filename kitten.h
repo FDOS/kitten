@@ -56,6 +56,9 @@ int kitten_extract_response(const char *s, const char *delimiters,
                             char *responses, int num);
 
 #if defined(__TURBOC__)
+#ifndef KITTEN_EXTERNAL_IO
+/* replace C library functions with direct DOS handle based file usage */
+
 int dos_open(char *filename, int mode);
 #define open(filename,mode) dos_open(filename,mode)
 
@@ -67,7 +70,9 @@ int dos_write(int file, void *ptr, unsigned count);
 
 void dos_close(int file);
 #define close(file) dos_close(file)
-#endif
+
+#endif /* KITTEN_EXTERNAL_IO */
+#endif /* __TURBOC__ */
 
 #ifdef __cplusplus
 }
